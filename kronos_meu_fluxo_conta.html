@@ -1,0 +1,733 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kronos — Meu Fluxo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'kronos-lime': '#C9F25B',
+        'on-kronos-lime': '#151714',
+        'kronos-obsidian': '#151714',
+        'on-kronos-obsidian': '#FFFFFF',
+        'success': '#1A6B32',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3FBD5',
+        'on-success-container': '#00210A',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#431407',
+        'light-primary': '#03260E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A3C22',
+        'light-on-primary-container': '#D3FBD5',
+        'light-secondary': '#5D5F5B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E3E3DD',
+        'light-on-secondary-container': '#1A1C19',
+        'light-tertiary': '#39131E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#522833',
+        'light-on-tertiary-container': '#FFECEF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF4',
+        'light-on-background': '#181D19',
+        'light-surface': '#F6FBF4',
+        'light-surface-dim': '#D6DBD5',
+        'light-surface-bright': '#F6FBF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EE',
+        'light-surface-container': '#EAEFE8',
+        'light-surface-container-high': '#E4EAE3',
+        'light-surface-container-highest': '#DFE4DD',
+        'light-on-surface': '#181D19',
+        'light-surface-variant': '#DEE4DB',
+        'light-on-surface-variant': '#424841',
+        'light-outline': '#727971',
+        'light-outline-variant': '#C2C8BF',
+        'light-inverse-surface': '#2C322D',
+        'light-inverse-on-surface': '#EDF2EB',
+        'light-inverse-primary': '#A9D0AC',
+        'dark-primary': '#A9D0AC',
+        'dark-on-primary': '#15371E',
+        'dark-primary-container': '#1A3C22',
+        'dark-on-primary-container': '#D3FBD5',
+        'dark-secondary': '#C6C7C2',
+        'dark-on-secondary': '#2F312D',
+        'dark-secondary-container': '#484A46',
+        'dark-on-secondary-container': '#E3E3DD',
+        'dark-tertiary': '#F5B6C3',
+        'dark-on-tertiary': '#4D232E',
+        'dark-tertiary-container': '#522833',
+        'dark-on-tertiary-container': '#FFD9E0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1511',
+        'dark-on-background': '#DFE4DD',
+        'dark-surface': '#0F1511',
+        'dark-surface-dim': '#0F1511',
+        'dark-surface-bright': '#353B36',
+        'dark-surface-container-lowest': '#0A0F0C',
+        'dark-surface-container-low': '#181D19',
+        'dark-surface-container': '#1C211D',
+        'dark-surface-container-high': '#262B27',
+        'dark-surface-container-highest': '#313632',
+        'dark-on-surface': '#DFE4DD',
+        'dark-surface-variant': '#424841',
+        'dark-on-surface-variant': '#C2C8BF',
+        'dark-outline': '#8C938A',
+        'dark-outline-variant': '#424841',
+        'dark-inverse-surface': '#DFE4DD',
+        'dark-inverse-on-surface': '#2C322D',
+        'dark-inverse-primary': '#436649',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-kronos-lime selection:text-on-kronos-lime">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- App Shell: Header fixo com navegação clara e ação principal -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+            <img src="https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBKBARIMc3RpdGNoX2ZpbGVzGnEKO3N0aXRjaF91c2VyX3VwbG9hZGVkX2ZpbGVzXzAwMDY2MTg4ZGFkZjc2MjQwMjJkNGM5NWUyMDEwOTJlEgsSBxDi4eTi_wMYAZIBJAoKcHJvamVjdF9pZBIWQhQxNDg5ODgwODc3NTA1MTg5NzAyNw&amp;filename=&amp;opi=89354086" alt="Logo Kronos" class="w-9 h-9 rounded-sm object-contain">
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight">Kronos</span>
+          </a>
+
+          <nav aria-label="Menu da conta" class="hidden md:flex items-center gap-2">
+            <button type="button" onclick="selectNavItem(this, &#39;Meu Fluxo&#39;)" data-nav-btn aria-current="page" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+              <span>Meu Fluxo</span>
+            </button>
+            <button type="button" onclick="selectNavItem(this, &#39;Dívidas&#39;)" data-nav-btn class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_down</span>
+              <span>Dívidas</span>
+            </button>
+            <button type="button" onclick="selectNavItem(this, &#39;Semáforo&#39;)" data-nav-btn class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">traffic</span>
+              <span>Limites</span>
+            </button>
+            <button type="button" onclick="selectNavItem(this, &#39;Metas&#39;)" data-nav-btn class="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+              <span>Metas</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openEntryModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-kronos-lime text-on-kronos-lime border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-success-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Registrar gasto</span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-2.5 pl-3 border-l border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWAHApbcTSY-a1rZ6e0Gp8i9fRcVU_LJwU3LJhUXALJmR-k9cBqIJXLit0nJR6V97zzOMm0_3iOVpzP2AtoVKH6VEAxTmKDCGtsnOYENA07eWJxOBkKBnHEzwgOKNj-KE7dV4DQ3-IKiTue5dbDWALWjZJr4DJJtiYzXk02qo88qGLzackyCJYWpv5dAWnQD7Z0tuR4ApGUadCHYKcu7qHCApqU8Mc6__qsdgBpXfMKMrB6xWtVw" alt="Lucas Ferreira" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface leading-tight">Lucas F.</span>
+              <span class="font-body text-body-sm text-success leading-tight">Conta ativa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal do Painel -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-8 md:py-10 flex flex-col gap-gutter-xl">
+
+      <!-- Cabeçalho de Contexto: Saudação + Seletor de Mês -->
+      <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            Olá, Lucas. Seu mês está sob controle.
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Visão simplificada do seu fluxo em tempo real e da sua meta de quitação.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 p-1 rounded bg-light-surface-container border border-light-outline-variant">
+          <button type="button" onclick="switchMonth(&#39;Outubro&#39;, &#39;R$ 610,00&#39;, &#39;R$ 3.450,00&#39;, &#39;R$ 2.840,00&#39;, this)" data-month-btn class="px-3.5 py-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            Outubro
+          </button>
+          <button type="button" onclick="switchMonth(&#39;Novembro&#39;, &#39;R$ 840,00&#39;, &#39;R$ 3.450,00&#39;, &#39;R$ 2.610,00&#39;, this)" data-month-btn class="px-3.5 py-2 rounded-sm bg-kronos-obsidian text-on-kronos-obsidian font-label text-label-md transition-colors duration-state-change">
+            Novembro
+          </button>
+          <button type="button" onclick="switchMonth(&#39;Dezembro (prev.)&#39;, &#39;R$ 920,00&#39;, &#39;R$ 3.600,00&#39;, &#39;R$ 2.680,00&#39;, this)" data-month-btn class="px-3.5 py-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            Dezembro
+          </button>
+        </div>
+      </section>
+
+      <!-- Linha 1: 3 Cards Semióticos de Métrica Principal -->
+      <section aria-label="Resumo financeiro do mês" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+        <!-- Card 1: Livre para gastar hoje (Foco principal) -->
+        <article class="h-full bg-kronos-obsidian text-on-kronos-obsidian rounded-md p-6 flex flex-col justify-between gap-4">
+          <header class="flex items-center justify-between gap-3">
+            <span class="font-label text-label-md text-dark-on-surface-variant">Livre para gastar hoje</span>
+            <!-- COMPONENT: badge-lime -->
+            <span data-component-id="badge-lime" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-kronos-lime text-on-kronos-lime">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">No azul</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-1">
+            <span id="kpi-free-balance" class="font-mono text-display-md-mobile md:text-display-md text-kronos-lime tabular-nums">R$ 840,00</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant">Já descontando contas fixas e parcela</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Entradas vs Saídas -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <header class="flex items-center justify-between gap-3">
+            <span class="font-label text-label-md text-light-on-surface-variant">Fluxo de <span id="kpi-month-name">Novembro</span></span>
+            <span class="w-9 h-9 rounded-sm bg-success-container text-on-success-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">swap_vert</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Entradas</span>
+              <span id="kpi-income" class="font-mono text-title-lg text-success tabular-nums">R$ 3.450,00</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Saídas</span>
+              <span id="kpi-expenses" class="font-mono text-title-lg text-light-on-surface tabular-nums">R$ 2.610,00</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-light-surface-container-highest rounded-full overflow-hidden">
+            <div class="h-full bg-success rounded-full" style="width: 76%;"></div>
+          </div>
+        </article>
+
+        <!-- Card 3: Dívida total restante -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col justify-between gap-4">
+          <header class="flex items-center justify-between gap-3">
+            <span class="font-label text-label-md text-light-on-surface-variant">Dívida restante</span>
+            <!-- COMPONENT: badge-success -->
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">trending_down</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">-25% quitado</span>
+            </span>
+          </header>
+          <div class="flex flex-col gap-1">
+            <span id="kpi-total-debt" class="font-mono text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">R$ 3.600,00</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">De R$ 4.800 iniciais • Meta: Julho</span>
+          </div>
+          <div class="w-full h-2.5 bg-light-surface-container-highest rounded-full overflow-hidden">
+            <div id="kpi-debt-bar" class="h-full bg-kronos-lime rounded-full" style="width: 25%;"></div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Linha 2: Semáforo/Lançamentos (7 cols) + Plano de Dívidas Ativo (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Coluna Esquerda: Tabs (Semáforo de limites vs Lançamentos) -->
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <div role="tablist" aria-label="Visões do painel" class="inline-flex p-1 rounded bg-light-surface-container border border-light-outline-variant gap-1">
+                  <button role="tab" id="tab-semaforo" aria-selected="true" aria-controls="panel-semaforo" tabindex="0" onclick="switchDashTab(&#39;semaforo&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-kronos-obsidian text-on-kronos-obsidian transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">traffic</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Semáforo de limites</span>
+                  </button>
+                  <button role="tab" id="tab-lancamentos" aria-selected="false" aria-controls="panel-lancamentos" tabindex="-1" onclick="switchDashTab(&#39;lancamentos&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Últimos lançamentos</span>
+                  </button>
+                </div>
+
+                <span class="font-body text-body-sm text-light-on-surface-variant">Atualizado hoje</span>
+              </div>
+
+              <!-- Painel 1: Semáforo de Limites -->
+              <div role="tabpanel" id="panel-semaforo" aria-labelledby="tab-semaforo" tabindex="0" class="flex flex-col gap-3">
+                <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-sm bg-success-container text-on-success-container inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                      </span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface">Moradia e contas fixas</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">R$ 1.450 / R$ 1.500</span>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+                      <span>No azul</span>
+                    </span>
+                  </div>
+                  <div class="w-full h-2 bg-light-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 96%;"></div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-sm bg-success-container text-on-success-container inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
+                      </span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface">Mercado e alimentação</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">R$ 520 / R$ 750</span>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-label-sm" aria-hidden="true">check_circle</span>
+                      <span>No azul</span>
+                    </span>
+                  </div>
+                  <div class="w-full h-2 bg-light-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 69%;"></div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-sm bg-warning-container text-on-warning-container inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined" aria-hidden="true">local_cafe</span>
+                      </span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface">Lazer e delivery</span>
+                        <span id="cat-lazer-value" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">R$ 360 / R$ 400</span>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-label-sm" aria-hidden="true">warning</span>
+                      <span>Atenção</span>
+                    </span>
+                  </div>
+                  <div class="w-full h-2 bg-light-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-warning rounded-full" style="width: 90%;"></div>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-sm bg-light-error-container text-light-on-error-container inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined" aria-hidden="true">credit_card</span>
+                      </span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface">Assinaturas e compras</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">R$ 280 / R$ 250</span>
+                      </div>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-label-sm" aria-hidden="true">error</span>
+                      <span>Freio</span>
+                    </span>
+                  </div>
+                  <div class="w-full h-2 bg-light-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-light-error rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Painel 2: Últimos Lançamentos -->
+              <div role="tabpanel" id="panel-lancamentos" aria-labelledby="tab-lancamentos" tabindex="0" hidden class="hidden flex-col gap-3">
+                <div id="transactions-list" class="flex flex-col gap-2.5">
+                  <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-sm bg-warning-container text-on-warning-container inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined" aria-hidden="true">fastfood</span>
+                      </span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface">Almoço — Restaurante</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">Hoje, 12:40 • Alimentação</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">- R$ 42,50</span>
+                  </div>
+
+                  <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-sm bg-success-container text-on-success-container inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined" aria-hidden="true">directions_subway</span>
+                      </span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface">Recarga Transporte</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">Ontem • Mobilidade</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">- R$ 65,00</span>
+                  </div>
+
+                  <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-sm bg-success-container text-on-success-container inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+                      </span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface">Salário mensal</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">05 Nov • Entrada fixa</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-md text-success tabular-nums">+ R$ 3.450,00</span>
+                  </div>
+
+                  <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="w-9 h-9 rounded-sm bg-light-surface-container text-light-on-surface inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                      </span>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg text-light-on-surface">Aluguel + Condomínio</span>
+                        <span class="font-body text-body-sm text-light-on-surface-variant">05 Nov • Moradia</span>
+                      </div>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">- R$ 1.450,00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Plano Ativo de Saída das Dívidas -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+            <header class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-on-surface-variant">Estratégia: Bola de Neve</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Próxima dívida no alvo</h2>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Vence em 3 dias</span>
+              </span>
+            </header>
+
+            <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-light-on-surface">Cartão Roxinho (Parcelado)</span>
+                <span id="target-debt-amount" class="font-mono text-title-md text-light-on-surface tabular-nums">R$ 1.150,00</span>
+              </div>
+              <div class="w-full h-2.5 bg-light-surface-container-highest rounded-full overflow-hidden">
+                <div id="target-debt-bar" class="h-full bg-kronos-lime rounded-full" style="width: 54%;"></div>
+              </div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+                <span>Parcela do mês: R$ 350,00</span>
+                <span id="target-debt-pct" class="font-mono text-mono-sm text-light-on-surface tabular-nums">54% pago</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant">Na fila depois desta:</span>
+              <div class="flex items-center justify-between p-3 rounded bg-light-surface border border-light-outline-variant">
+                <span class="font-body text-body-md text-light-on-surface">Empréstimo Estudantil</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">R$ 2.450,00</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-light-outline-variant flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="payExtraDebt()" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Abater R$ 150 extras agora</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Dica Semiótica Contextual -->
+          <div class="p-5 rounded-md bg-success-container text-on-success-container flex items-start gap-3">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">tips_and_updates</span>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-lg">Você economiza R$ 94 em juros</span>
+              <p class="font-body text-body-sm">
+                Se usar R$ 150 da sua sobra de hoje para abater o cartão, você antecipa a quitação em 1 mês.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Modal Interativo: Registrar Gasto / Entrada -->
+  <div id="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title" class="hidden fixed inset-0 z-50 bg-kronos-obsidian/50 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl max-w-md w-full p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <h3 id="entry-modal-title" class="font-headline text-title-lg text-light-on-surface">Registrar movimentação</h3>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="closeEntryModal()" aria-label="Fechar janela" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="addTransaction(event)" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="tx-title" class="font-label text-label-md text-light-on-surface">O que foi?</label>
+          <input id="tx-title" type="text" required placeholder="Ex: Café, Mercado, Freela" class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="tx-amount" class="font-label text-label-md text-light-on-surface">Valor (R$)</label>
+            <input id="tx-amount" type="number" min="1" step="0.01" required placeholder="45.00" class="w-full px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="tx-category" class="font-label text-label-md text-light-on-surface">Categoria</label>
+            <select id="tx-category" class="w-full px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="Lazer e delivery">Lazer e delivery</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Moradia">Moradia</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-label text-label-lg">Salvar no fluxo</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback Visual -->
+  <div id="dash-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-kronos-obsidian text-on-kronos-obsidian px-5 py-3.5 rounded-md border border-dark-outline-variant flex items-center gap-3">
+    <span class="material-symbols-outlined text-kronos-lime" aria-hidden="true">check_circle</span>
+    <span id="dash-toast-text" class="font-label text-label-md">Atualizado no seu fluxo!</span>
+  </div>
+
+  <script>
+    let currentFreeBalance = 840;
+    let currentTargetDebt = 1150;
+    let currentTotalDebt = 3600;
+
+    function formatBRL(val) {
+      return 'R$ ' + val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('dash-toast');
+      document.getElementById('dash-toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function selectNavItem(btn, label) {
+      document.querySelectorAll('[data-nav-btn]').forEach(el => {
+        el.removeAttribute('aria-current');
+        el.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+        el.classList.add('text-light-on-surface-variant');
+      });
+      btn.setAttribute('aria-current', 'page');
+      btn.classList.add('bg-light-surface-container', 'text-light-on-surface');
+      btn.classList.remove('text-light-on-surface-variant');
+      showToast(`Visualizando seção: ${label}`);
+    }
+
+    function switchMonth(name, free, inc, exp, btn) {
+      document.querySelectorAll('[data-month-btn]').forEach(el => {
+        el.classList.remove('bg-kronos-obsidian', 'text-on-kronos-obsidian');
+        el.classList.add('text-light-on-surface-variant');
+      });
+      btn.classList.add('bg-kronos-obsidian', 'text-on-kronos-obsidian');
+      btn.classList.remove('text-light-on-surface-variant');
+
+      document.getElementById('kpi-month-name').textContent = name;
+      document.getElementById('kpi-free-balance').textContent = free;
+      document.getElementById('kpi-income').textContent = inc;
+      document.getElementById('kpi-expenses').textContent = exp;
+    }
+
+    function switchDashTab(tab) {
+      const tabSem = document.getElementById('tab-semaforo');
+      const tabLan = document.getElementById('tab-lancamentos');
+      const panelSem = document.getElementById('panel-semaforo');
+      const panelLan = document.getElementById('panel-lancamentos');
+
+      if (tab === 'semaforo') {
+        tabSem.setAttribute('aria-selected', 'true');
+        tabSem.classList.add('bg-kronos-obsidian', 'text-on-kronos-obsidian');
+        tabSem.classList.remove('text-light-on-surface-variant');
+        tabLan.setAttribute('aria-selected', 'false');
+        tabLan.classList.remove('bg-kronos-obsidian', 'text-on-kronos-obsidian');
+        tabLan.classList.add('text-light-on-surface-variant');
+
+        panelSem.hidden = false;
+        panelSem.classList.remove('hidden');
+        panelSem.classList.add('flex');
+        panelLan.hidden = true;
+        panelLan.classList.add('hidden');
+        panelLan.classList.remove('flex');
+      } else {
+        tabLan.setAttribute('aria-selected', 'true');
+        tabLan.classList.add('bg-kronos-obsidian', 'text-on-kronos-obsidian');
+        tabLan.classList.remove('text-light-on-surface-variant');
+        tabSem.setAttribute('aria-selected', 'false');
+        tabSem.classList.remove('bg-kronos-obsidian', 'text-on-kronos-obsidian');
+        tabSem.classList.add('text-light-on-surface-variant');
+
+        panelLan.hidden = false;
+        panelLan.classList.remove('hidden');
+        panelLan.classList.add('flex');
+        panelSem.hidden = true;
+        panelSem.classList.add('hidden');
+        panelSem.classList.remove('flex');
+      }
+    }
+
+    function payExtraDebt() {
+      if (currentTargetDebt <= 0 || currentFreeBalance < 150) {
+        showToast('Saldo livre atualizado para a próxima parcela.');
+        return;
+      }
+      currentFreeBalance -= 150;
+      currentTargetDebt = Math.max(0, currentTargetDebt - 150);
+      currentTotalDebt = Math.max(0, currentTotalDebt - 150);
+
+      document.getElementById('kpi-free-balance').textContent = formatBRL(currentFreeBalance);
+      document.getElementById('kpi-total-debt').textContent = formatBRL(currentTotalDebt);
+      document.getElementById('target-debt-amount').textContent = formatBRL(currentTargetDebt);
+
+      const pct = Math.min(100, Math.round(((2500 - currentTargetDebt) / 2500) * 100));
+      document.getElementById('target-debt-bar').style.width = `${pct}%`;
+      document.getElementById('target-debt-pct').textContent = `${pct}% pago`;
+
+      showToast('R$ 150,00 abatidos da dívida! Você economizou juros.');
+    }
+
+    function openEntryModal() {
+      document.getElementById('entry-modal').classList.remove('hidden');
+    }
+
+    function closeEntryModal() {
+      document.getElementById('entry-modal').classList.add('hidden');
+    }
+
+    function addTransaction(e) {
+      e.preventDefault();
+      const title = document.getElementById('tx-title').value;
+      const amount = parseFloat(document.getElementById('tx-amount').value);
+      const category = document.getElementById('tx-category').value;
+
+      currentFreeBalance = Math.max(0, currentFreeBalance - amount);
+      document.getElementById('kpi-free-balance').textContent = formatBRL(currentFreeBalance);
+
+      const list = document.getElementById('transactions-list');
+      const row = document.createElement('div');
+      row.className = 'p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3';
+      row.innerHTML = `
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-sm bg-warning-container text-on-warning-container inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-light-on-surface"></span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Agora • ${category}</span>
+          </div>
+        </div>
+        <span class="font-mono text-mono-md text-light-on-surface tabular-nums">- ${formatBRL(amount)}</span>
+      `;
+      row.querySelector('.font-label').textContent = title;
+      list.prepend(row);
+
+      closeEntryModal();
+      e.target.reset();
+      switchDashTab('lancamentos');
+      showToast(`Gasto "${title}" registrado no seu fluxo!`);
+    }
+  </script>
+
+
+</body></html>
